@@ -46,9 +46,9 @@ the cases read their inputs from. They spend real money, up to the cap in
 Options: `--case <glob>`, `--runs <n>`, `--budget <usd>`, `--base <ref>`, and
 `--skills <dir>` to test a scratch copy of `skills/` instead of the working tree.
 
-Each run writes to `evals/results/<timestamp>/`, which git ignores. Paste
-`summary.md` into any PR that changes a SKILL.md. The exit code is 0 for no
-regression, 1 for a regression, and 2 for an incomplete run.
+Each run writes to `evals/results/<timestamp>/`, which git ignores. Evals are
+optional, but if you ran one for a PR, paste its `summary.md` there. The exit
+code is 0 for no regression, 1 for a regression, and 2 for an incomplete run.
 
 ## How a comparison works
 

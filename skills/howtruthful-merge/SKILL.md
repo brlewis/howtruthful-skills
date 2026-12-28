@@ -197,5 +197,8 @@ Before returning, check:
   in `x.md`, still hedged ("can," "may," "could," "might") in a way the
   no-hedges rule doesn't exempt?
 - Does every statement carry the rating it had in its source file?
-- Do any reworded statements still respect the 255-character limit (per
-  the howtruthful-background skill)?
+- Does every pair this merge created pass the howtruthful-background skill's
+  "Checking every pair" section, which also covers the 255-character limit?
+  Since no statement may be dropped, return a failing one to where `y.md` had
+  it. Report failing pairs that were already in `x.md` or `y.md` to the user
+  without changing them.

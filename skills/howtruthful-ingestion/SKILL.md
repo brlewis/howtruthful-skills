@@ -93,8 +93,13 @@ moment of run-up.
    argue for or against other statements in the debate. In the case of circular
    reasoning, choose a statement that makes sense as a debate title or entry
    point.
-1. Identify which statements argue for or against other statements.
-1. Output only markdown: no title, commentary, code fence, or explanation.
+1. Identify which statements argue for or against other statements. Some
+   statements in the source are asides or setup that argue for nothing. Don't
+   attach one to whatever is nearby; handle it per the howtruthful-background
+   skill's "Checking every pair" section.
+1. Output only markdown in the map: no title, commentary, code fence, or
+   explanation. Tell the user about anything you left out in your reply, not in
+   the map.
 
 ## Structure Rules
 
@@ -108,14 +113,18 @@ moment of run-up.
 
 ## Review Pass
 
-Before returning final output, silently check each child item:
+Before returning final output, check every parent/child pair per the
+howtruthful-background skill's "Checking every pair" section, which also covers
+the 255-character limit. Write the map to a file first, a temporary one if the
+user didn't ask for a file. Don't do this check silently: list the pairs that
+fail before fixing them.
+
+Then silently check each child item:
 
 - Is the item context-independent? (Can it be read and understood in isolation
   without any reference to its parent or siblings? Does it avoid pronouns or
   logical connectives like 'Even if', 'Although', or 'Therefore' that link it to
   parent statements?) Skip this check for a bare-URL source-citation child.
-- Does it argue for or against the immediate parent, rather than a sibling or a
-  different conclusion?
 - Does the prefix match the direction of support or opposition? Would a
   reader who only ever sees the parent's own page — never the top-level
   claim, never your overall stance on the topic — place this item in Pro or
@@ -140,11 +149,9 @@ Before returning final output, silently check each child item:
   flattened away?
 - Has anything been invented beyond what is present in or strongly implied by
   the input? Stating a hedged claim in definite form doesn't count.
-- Is every statement (excluding bare-URL citations) 255 characters or fewer?
-  Split an overlong one per the howtruthful-background skill's guidance
-  rather than trimming content.
 
-Revise the markdown until these checks pass.
+Revise the markdown until these checks pass. If that changed any statement or
+its placement, check the pairs again.
 
 ## Import if asked
 

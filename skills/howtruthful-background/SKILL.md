@@ -66,14 +66,34 @@ When a general claim is really several examples bundled into one sentence (e.g. 
 
 Citations lend truth to the main statement only in combination with statements about the reliability of the source.
 
+For example, someone arguing for "The Smith Museum has poor security" might say:
+
+- Evidence: "The Smith Museum has no guards at night."
+- Example: "A thief walked out of the Smith Museum with a diamond in 2005."
+- Disambiguation: "The Smith Museum's security falls short of its insurer's requirements."
+- Citation: "The Smith Museum's insurer said the Smith Museum has poor security."
+
+The same person might also say these, but not as part of arguing for it:
+
+- Aside: "The Smith Museum charges $10 for admission."
+- Setup: "Most visitors never think about the Smith Museum's security."
+
+Someone who says an aside has stopped arguing for the main statement, and
+someone who says setup hasn't started yet. Setup is the easier one to miss: it
+is on topic, and shows why the main statement is worth bringing up, but not
+that it is true. Neither belongs in the Pro section, even when the source says
+it right next to the main statement. The same goes for the Con section and
+arguing against the main statement.
+
 ## Placing a child: the `+3`/`-3` test
 
 In the import format below, a `+3` child is in its parent's Pro section and
 a `-3` child is in its Con section.
 
 - Each child must directly argue for or against its immediate parent.
-- For `+3`, ask: would someone arguing for the parent say the child?
-- For `-3`, ask: would someone arguing against the parent say the child?
+- For `+3`, ask: might someone arguing for the parent say the child as part of
+  that argument, not as an aside or setup?
+- For `-3`, ask the same about someone arguing against the parent.
 - When nesting a child under a `-3` parent, apply the page model above:
   nothing on that parent's page shows the top-level claim or your overall
   stance on it. A rebuttal that restores confidence in the top-level claim
@@ -98,6 +118,38 @@ a `-3` child is in its Con section.
     too, not just the new one — do not leave them in place by default. A
     child that supported the old, broader wording may no longer support the
     new, narrower one, and belongs back under the broader parent instead.
+
+### Checking every pair
+
+After writing or changing a map, run this skill's `scripts/check_map.ts` (the
+path is relative to the directory containing this SKILL.md):
+
+```bash
+scripts/check_map.ts < file.md
+```
+
+It prints format problems and statements over the length limit, then a
+sentence for each pair: `Someone arguing for "<parent>" might say "<child>"`.
+It can't judge the pairs; you do that. Read each sentence on its own and decide
+whether the child is part of the argument, or an aside or setup. If you can't
+run the script, write out the sentences and check the lengths yourself.
+
+List every pair that fails, then fix each one with the first of these that
+works:
+
+1. Move the child under a statement already in the map that it does argue for
+   or against.
+2. Add the statement it argues for, if the source clearly implies one and that
+   statement in turn passes the test under its own parent. "Most visitors
+   never think about the Smith Museum's security" argues for "The Smith
+   Museum's security needs more public attention." Don't infer statements for
+   any other reason.
+3. Make it top-level, if it is worth debating on its own.
+4. Leave it out, and tell the user you did.
+
+Rerun the script after fixing, until every pair passes. Only fix pairs you
+created. If a pair was already in a file you were given, report it to the user
+instead.
 
 ## Wording a claim: no reporting frames
 
